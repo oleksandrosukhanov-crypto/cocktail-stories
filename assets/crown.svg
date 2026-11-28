@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 250">
+  <!-- Baroque window crown (broken scroll pediment with crest), granite bas-relief -->
+  <defs>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4ECDC"/>
+      <stop offset="1" stop-color="#C9B794"/>
+    </linearGradient>
+    <linearGradient id="stH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9CAAA"/>
+      <stop offset="0.5" stop-color="#F2E9D6"/>
+      <stop offset="1" stop-color="#CDBB98"/>
+    </linearGradient>
+    <pattern id="dent" width="14" height="9" patternUnits="userSpaceOnUse">
+      <rect x="2" width="9" height="9" fill="#A8946F"/>
+    </pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F2257" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- left half; mirrored for the right -->
+    <g id="half">
+      <!-- small urn finial on the outer end -->
+      <g transform="translate(86 120)">
+        <path d="M-12 40 H12 L9 30 C18 26 18 12 10 8 H-10 C-18 12 -18 26 -9 30 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+        <path d="M0 -14 C9 -4 11 4 0 10 C-11 4 -9 -4 0 -14 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+        <path d="M-10 18 H10" stroke="#8C7854" stroke-width="1.5"/>
+      </g>
+      <!-- pediment arm: S-curve rising to the centre, ending in a volute -->
+      <path d="M78 198 C78 160 116 146 166 150 C218 154 238 128 246 100" fill="none" stroke="#6E5C40" stroke-width="26" stroke-linecap="round"/>
+      <path d="M78 198 C78 160 116 146 166 150 C218 154 238 128 246 100" fill="none" stroke="url(#st)" stroke-width="20" stroke-linecap="round"/>
+      <path d="M80 190 C82 162 118 150 166 153 C214 156 234 132 242 106" fill="none" stroke="#FFF9EC" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" transform="translate(-2 -6)"/>
+      <path d="M78 198 C78 160 116 146 166 150 C218 154 238 128 246 100" fill="none" stroke="#9C8762" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+      <!-- volute -->
+      <circle cx="238" cy="88" r="17" fill="url(#st)" stroke="#6E5C40" stroke-width="2.5"/>
+      <path d="M238 74 C250 76 252 94 240 98 C230 100 226 88 234 84 C240 82 242 90 238 90" fill="none" stroke="#6E5C40" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- acanthus leaf hugging the crest -->
+      <path d="M268 168 C236 160 226 132 240 112 C246 132 258 146 280 150 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+      <path d="M262 160 C248 152 242 138 244 124" fill="none" stroke="#8C7854" stroke-width="1.5"/>
+      <!-- outer ear curling outwards below the lintel -->
+      <path d="M48 214 C18 214 12 242 32 248 C46 252 54 238 44 232" fill="none" stroke="#6E5C40" stroke-width="10" stroke-linecap="round"/>
+      <path d="M48 214 C18 214 12 242 32 248 C46 252 54 238 44 232" fill="none" stroke="url(#st)" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g filter="url(#sh)">
+    <!-- lintel with dentils -->
+    <path d="M40 198 H600 V232 H40 Z" fill="url(#stH)" stroke="#6E5C40" stroke-width="2"/>
+    <path d="M40 206 H600" stroke="#FFF9EC" stroke-opacity="0.8" stroke-width="2"/>
+    <path d="M40 212 H600" stroke="#8C7854" stroke-width="1.2"/>
+    <rect x="48" y="218" width="544" height="9" fill="url(#dent)"/>
+
+    <use xlink:href="#half"/>
+    <use xlink:href="#half" transform="translate(640 0) scale(-1 1)"/>
+
+    <!-- central crest: shield with shell, garland drop -->
+    <path d="M320 58 C352 58 366 78 364 106 C362 138 342 156 320 174 C298 156 278 138 276 106 C274 78 288 58 320 58 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2.5"/>
+    <path d="M320 70 C344 70 352 86 350 106 C348 130 334 144 320 158 C306 144 292 130 290 106 C288 86 296 70 320 70 Z" fill="none" stroke="#8C7854" stroke-width="1.5"/>
+    <g transform="translate(320 122)" stroke="#6E5C40" stroke-width="1.8" stroke-linecap="round" fill="none">
+      <path d="M-24 0 A24 24 0 0 1 24 0 Z" fill="#E9DEC6"/>
+      <path d="M0 0 V-24 M0 0 L-12 -21 M0 0 L12 -21 M0 0 L-20 -13 M0 0 L20 -13"/>
+      <path d="M-8 0 q8 9 16 0"/>
+    </g>
+    <path d="M300 168 Q320 196 340 168" fill="none" stroke="#6E5C40" stroke-width="2"/>
+    <path d="M320 174 C312 184 312 192 320 198 C328 192 328 184 320 174 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+
+    <!-- urn + flame finial on top of the crest -->
+    <path d="M306 58 H334 L330 46 C344 42 344 26 332 22 H308 C296 26 296 42 310 46 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+    <path d="M304 34 H336" stroke="#8C7854" stroke-width="1.5"/>
+    <path d="M320 0 C332 10 336 18 320 24 C304 18 308 10 320 0 Z" fill="url(#st)" stroke="#6E5C40" stroke-width="2"/>
+    <path d="M320 6 V20" stroke="#8C7854" stroke-width="1.2"/>
+  </g>
+</svg>

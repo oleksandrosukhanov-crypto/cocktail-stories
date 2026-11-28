@@ -1,0 +1,494 @@
+/* Cocktail Stories — Portuguese baroque / azulejo theme */
+
+:root {
+  --tile: #F6F2E9;
+  --tile-warm: #FBF8F1;
+  --cobalt: #1D3C8F;
+  --cobalt-deep: #0F2257;
+  --cobalt-wash: #6F8BCB;
+  --gold: #B8892E;
+  --gold-light: #F0D78C;
+  --gilt: linear-gradient(135deg, #8A6420 0%, #E6C773 30%, #9C7426 55%, #F0D78C 80%, #8A6420 100%);
+  --ink: #1C1B24;
+  --muted: #5A5866;
+  --hair: rgba(29, 60, 143, 0.18);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--tile);
+  color: var(--ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Hero: azulejo wall + stone cartouche ─── */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 48px 16px;
+  background:
+    radial-gradient(ellipse at center, rgba(246, 242, 233, 0.55) 0%, rgba(246, 242, 233, 0) 65%),
+    url('assets/azulejo.svg') center / 120px 120px repeat;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 24px;
+  background: url('assets/cercadura.svg') left center / 48px 24px repeat-x;
+}
+
+/* stone window surround (after the Palácio do Raio windows): crown, side scrolls, apron */
+.portal {
+  width: min(780px, 100%, calc(100svh - 150px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  animation: rise 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+.portal-crown {
+  width: 84%;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -9.5%;
+}
+.portal-body {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.portal-side {
+  width: 9%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.portal-side.left { margin-right: -3.5%; }
+.portal-side.right { margin-left: -3.5%; transform: scaleX(-1); }
+.portal-apron {
+  width: 58%;
+  margin-top: -5%;
+  position: relative;
+  z-index: 2;
+}
+
+.cartouche {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 600 / 440;
+}
+
+.cartouche-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cartouche-text {
+  position: absolute;
+  inset: 26% 22% 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(8px, 1.6vw, 11px);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9em;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(30px, 7.4vw, 58px);
+  line-height: 1.02;
+  color: var(--cobalt);
+  /* carved-in-stone look */
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(15, 34, 87, 0.25);
+}
+
+.hero-sub {
+  margin-top: 0.7em;
+  font-style: italic;
+  font-size: clamp(13px, 2.4vw, 19px);
+  color: var(--muted);
+}
+
+.hero-meta {
+  margin-top: 0.9em;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(7px, 1.4vw, 10px);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+  opacity: 0.7;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: rgba(246, 242, 233, 0.92);
+  border: 1px solid var(--gold);
+  color: var(--cobalt);
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: rise 1.2s ease 1.2s forwards;
+}
+.scroll-cue svg { animation: bob 2.4s ease-in-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ─── Wall of panels ─── */
+.wall {
+  padding: 96px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  background:
+    linear-gradient(rgba(246, 242, 233, 0.82), rgba(246, 242, 233, 0.82)),
+    url('assets/azulejo.svg') center / 120px 120px repeat;
+}
+
+/* Each cocktail = an azulejo panel framed by a cobalt border band (cercadura) */
+.panel {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  background: url('assets/cercadura.svg') left top / 48px 24px repeat;
+  box-shadow: 0 24px 60px rgba(15, 34, 87, 0.18);
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.panel.visible { opacity: 1; transform: translateY(0); }
+
+.panel-inner {
+  background: var(--tile-warm);
+  outline: 2px solid var(--gold);
+  outline-offset: -10px;
+  padding: 72px 72px 64px;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 72px;
+  align-items: start;
+}
+
+/* ─── Header ─── */
+.cocktail-header {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.numeral {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gilt);
+  box-shadow: inset 0 0 0 3px var(--tile-warm), inset 0 0 0 4px var(--gold), 0 4px 12px rgba(138, 100, 32, 0.35);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--cobalt-deep);
+}
+
+.cocktail-name {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1;
+  color: var(--cobalt);
+  text-shadow: 0 1px 0 #fff, 0 -1px 0 rgba(15, 34, 87, 0.2);
+}
+
+.cocktail-era {
+  margin-top: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.flourish {
+  height: 32px;
+  max-width: 320px;
+  margin: 28px 0 32px;
+  background: url('assets/flourish.svg') left center / contain no-repeat;
+}
+
+/* ─── Story ─── */
+.cocktail-story { max-width: 740px; margin-bottom: 36px; }
+
+.cocktail-story p {
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.cocktail-story p::first-letter {
+  float: left;
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 0.85;
+  padding: 6px 10px 0 0;
+  color: var(--cobalt);
+}
+
+.cocktail-story em { font-style: italic; color: var(--cobalt); }
+
+/* ─── Description (EN + PT) ─── */
+.cocktail-description {
+  max-width: 700px;
+  margin-bottom: 40px;
+  padding: 20px 24px;
+  background: rgba(29, 60, 143, 0.045);
+  border-left: 3px solid var(--cobalt);
+}
+
+.cocktail-description p {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.cocktail-description p + p {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  font-style: italic;
+}
+
+/* ─── Ingredients ─── */
+.cocktail-ingredients {
+  max-width: 700px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.ingredients-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.cocktail-ingredients p {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--cobalt-deep);
+}
+
+/* ─── QR in a gilded (talha dourada) frame ─── */
+.cocktail-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 104px;
+  text-decoration: none;
+}
+
+.qr-frame {
+  padding: 8px;
+  background: var(--gilt);
+  box-shadow: 0 10px 28px rgba(15, 34, 87, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.qr-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+.cocktail-qr:hover .qr-frame {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(15, 34, 87, 0.3);
+}
+
+.qr-frame img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  padding: 10px;
+}
+
+.qr-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  text-align: center;
+  line-height: 1.7;
+}
+.qr-label span {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: var(--cobalt-deep);
+  color: var(--tile);
+  text-align: center;
+  padding: 0 24px 72px;
+}
+
+.footer-band {
+  height: 24px;
+  margin: 0 -24px 56px;
+  background: url('assets/cercadura.svg') left center / 48px 24px repeat-x;
+  border-bottom: 2px solid var(--gold);
+}
+
+.footer-relief {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.footer-crown { width: 100%; position: relative; z-index: 1; margin-bottom: -1.5%; }
+.footer-apron { width: 62%; margin-top: -1px; }
+
+/* carved granite tablet carrying the credit */
+.stone-tablet {
+  width: 86%;
+  padding: 30px 20px 26px;
+  background: linear-gradient(180deg, #F4ECDC 0%, #E3D6BB 60%, #CDBB98 100%);
+  border: 2px solid #6E5C40;
+  box-shadow:
+    inset 0 2px 0 #FFF9EC,
+    inset 0 0 0 8px rgba(244, 236, 220, 0.6),
+    inset 0 0 0 9px rgba(110, 92, 64, 0.45),
+    inset 0 -4px 10px rgba(110, 92, 64, 0.3),
+    0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.footer-credit {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #4A3C28;
+  text-shadow: 0 1px 0 rgba(255, 249, 236, 0.9);
+  margin-bottom: 10px;
+}
+.footer-credit span { color: var(--cobalt); font-weight: 600; }
+
+.footer-brand {
+  font-style: italic;
+  font-size: 16px;
+  color: #6E5C40;
+  text-shadow: 0 1px 0 rgba(255, 249, 236, 0.9);
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 900px) {
+  .wall { padding: 72px 20px; gap: 72px; }
+  .panel-inner { padding: 56px 40px 48px; grid-template-columns: 1fr 160px; gap: 40px; }
+  .qr-frame img { width: 130px; height: 130px; }
+  .cocktail-qr { padding-top: 96px; }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 640px) {
+  .wall { padding: 56px 16px; gap: 56px; }
+  .panel { padding: 12px; }
+  .panel-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 40px 22px 36px;
+    outline-offset: -7px;
+  }
+  .cocktail-header { gap: 16px; }
+  .numeral { width: 48px; height: 48px; font-size: 15px; }
+  .cocktail-name { font-size: 42px; }
+  .cocktail-era { font-size: 9.5px; letter-spacing: 0.22em; }
+  .cocktail-story p { font-size: 17.5px; }
+  .cocktail-story p::first-letter { font-size: 52px; }
+  .cocktail-description { padding: 16px 16px; }
+  .cocktail-description p { font-size: 15.5px; }
+  .cocktail-ingredients p { font-size: 17px; }
+  .cocktail-qr {
+    padding-top: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .qr-frame img { width: 120px; height: 120px; }
+  .qr-label { text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .cartouche-text { inset: 24% 19% 25%; }
+  .eyebrow { letter-spacing: 0.25em; }
+  .hero-meta { display: none; }
+  .portal-side { width: 8%; }
+  .stone-tablet { width: 92%; padding: 22px 12px 18px; }
+  .footer-credit { font-size: 9.5px; letter-spacing: 0.2em; }
+  .footer-brand { font-size: 14px; }
+}
+
+@media (max-width: 380px) {
+  .cocktail-name { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal, .scroll-cue { animation: none; opacity: 1; }
+  .scroll-cue svg { animation: none; }
+  .panel { opacity: 1; transform: none; transition: none; }
+}

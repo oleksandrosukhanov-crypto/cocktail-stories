@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 440">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FBF7EE"/>
+      <stop offset="0.55" stop-color="#EFE6D3"/>
+      <stop offset="1" stop-color="#DCCEB2"/>
+    </linearGradient>
+    <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6420"/>
+      <stop offset="0.3" stop-color="#E6C773"/>
+      <stop offset="0.55" stop-color="#9C7426"/>
+      <stop offset="0.8" stop-color="#F0D78C"/>
+      <stop offset="1" stop-color="#8A6420"/>
+    </linearGradient>
+    <filter id="relief" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F2257" flood-opacity="0.35"/>
+    </filter>
+    <!-- left half of the body -->
+    <path id="half" d="M300 52 C252 52 230 66 162 68 Q96 70 74 96 Q58 116 66 146 Q74 176 58 214 Q42 252 58 290 Q74 322 66 334 Q62 356 94 366 Q144 378 204 376 Q262 374 300 390 Z"/>
+    <path id="halfEdge" d="M300 52 C252 52 230 66 162 68 Q96 70 74 96 Q58 116 66 146 Q74 176 58 214 Q42 252 58 290 Q74 322 66 334 Q62 356 94 366 Q144 378 204 376 Q262 374 300 390"/>
+    <g id="scrolls" fill="none" stroke="url(#gilt)" stroke-width="5" stroke-linecap="round">
+      <path d="M112 64 C76 52 44 72 52 98 C58 116 82 114 84 100 C86 90 74 86 68 94"/>
+      <path d="M112 380 C76 392 44 372 52 346 C58 328 82 330 84 344 C86 354 74 358 68 350"/>
+      <path d="M70 170 C38 182 30 214 44 228 C56 240 72 230 66 220"/>
+      <path d="M70 268 C38 256 30 230 44 222"/>
+    </g>
+    <g id="innerHalf">
+      <path d="M300 104 H136 A26 26 0 0 1 110 130 V310 A26 26 0 0 1 136 336 H300" fill="none" stroke="url(#gilt)" stroke-width="3"/>
+      <path d="M300 116 H144 A20 20 0 0 1 122 138 V302 A20 20 0 0 1 144 324 H300" fill="none" stroke="#1D3C8F" stroke-opacity="0.35" stroke-width="1.2"/>
+      <path d="M150 90 q-14 -8 -26 0 q12 6 26 0z M150 350 q-14 8 -26 0 q12 -6 26 0z" fill="#B8892E" fill-opacity="0.7"/>
+    </g>
+  </defs>
+
+  <g filter="url(#relief)">
+    <use xlink:href="#half" fill="url(#stone)"/>
+    <use xlink:href="#half" fill="url(#stone)" transform="translate(600 0) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#halfEdge" fill="none" stroke="url(#gilt)" stroke-width="4"/>
+  <use xlink:href="#halfEdge" fill="none" stroke="url(#gilt)" stroke-width="4" transform="translate(600 0) scale(-1 1)"/>
+  <use xlink:href="#halfEdge" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.5" transform="translate(3 4)"/>
+  <use xlink:href="#halfEdge" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.5" transform="translate(597 4) scale(-1 1)"/>
+
+  <use xlink:href="#scrolls"/>
+  <use xlink:href="#scrolls" transform="translate(600 0) scale(-1 1)"/>
+  <use xlink:href="#innerHalf"/>
+  <use xlink:href="#innerHalf" transform="translate(600 0) scale(-1 1)"/>
+
+</svg>

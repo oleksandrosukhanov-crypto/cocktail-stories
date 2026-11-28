@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1638">
+<title>Padeira · Cocktail Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../story.css">
+<style>:root { --accent: #8B3A6B; }</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<main class="page">
+
+  <header class="header">
+    <p class="eyebrow">Cocktail Stories · Signature Collection</p>
+    <h1 class="title">Padeira</h1>
+    <p class="subtitle">Brites de Almeida · Aljubarrota · 1385</p>
+    <div class="flourish" aria-hidden="true"></div>
+  </header>
+
+  <div class="video-wrap">
+    <div class="video-frame">
+      <span class="rosette tl"></span><span class="rosette tr"></span>
+      <span class="rosette bl"></span><span class="rosette br"></span>
+      <div class="video-inner">
+        <video id="vid" playsinline preload="metadata" poster="poster.jpg">
+          <source src="video.mp4" type="video/mp4">
+        </video>
+        <button class="play-overlay" id="overlay" aria-label="Play video">
+          <span class="play-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,3 21,12 6,21" fill="#F0D78C"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote">
+    <p class="quote-text">"Seven soldiers couldn't stop me.<br>This cocktail won't stop you either.<br>Drink it."</p>
+    <p class="quote-attr">— Brites de Almeida · Aljubarrota · 1385</p>
+  </div>
+
+  <footer class="footer">
+    <a class="back" href="../#padeira">← Menu</a>
+    <p class="footer-brand">Cocktail Stories · Portugal</p>
+  </footer>
+
+</main>
+<div class="band bottom" aria-hidden="true"></div>
+
+<script>
+  const vid = document.getElementById('vid');
+  const overlay = document.getElementById('overlay');
+  overlay.addEventListener('click', () => vid.play());
+  vid.addEventListener('click', () => vid.pause());
+  vid.addEventListener('play', () => overlay.classList.add('hidden'));
+  vid.addEventListener('pause', () => overlay.classList.remove('hidden'));
+  vid.addEventListener('ended', () => overlay.classList.remove('hidden'));
+</script>
+</body>
+</html>
